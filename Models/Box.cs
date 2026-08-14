@@ -14,14 +14,4 @@ namespace RoutingAlgorithm3D.Models.Box
         public short Y { get; set; }
         public short Z { get; set; }
     }
-
-    public class Boxes
-    {
-        public Box[] boxes { get; set; } = Array.Empty<Box>();
-
-        public void AddBox(Box box)
-        {
-            boxes = boxes.Append(box).ToArray();
-        }
-    }
 }
