@@ -26,8 +26,7 @@ namespace RoutingAlgorithm3D.Services
                 return "Fehler: Positzion von Start/Ende sind Identisch";
 
             Box[] neighbors_A = FindNeighbors(box_a);
-
-            // Each path starts as [a, neighbor]
+            
             List<Box[]> struktur = [..neighbors_A.Select<Box, Box[]>(n => [box_a, n])];
 
             List<Box[]> newStruktur = [];
@@ -43,7 +42,7 @@ namespace RoutingAlgorithm3D.Services
                 newStruktur = [];
                 foreach (var inneresArray in struktur)
                 {
-
+                    
                     var letztes = inneresArray[^1];
                     if (letztes.point_B)
                     {
@@ -57,7 +56,6 @@ namespace RoutingAlgorithm3D.Services
                         List<Box> new_neighbors_2 = [];
                         
                         
-
                         foreach(var naibor in new_neighbors)
                         {
                             if (!visited.Contains(naibor))
