@@ -15,11 +15,11 @@ namespace RoutingAlgorithm3D.Controllers
         }
 
         [HttpPost("calculate")]
-        public IActionResult Calculate([FromBody] Boxes request)
+        public IActionResult Calculate([FromBody] Box[] request)
         {
             var service = new PathfindingService(request);
             var path = service.Calculate();
-            return Ok(new { message = $"{path}" });
+            return Ok(path);
         }
     }
 }
